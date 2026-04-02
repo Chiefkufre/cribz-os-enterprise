@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="UTF-8">
@@ -10,7 +10,39 @@
     href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
     rel="stylesheet">
   <style>
-    :root {
+    :root,
+    [data-theme="light"] {
+      --navy: #F5F7FA;
+      --navy-2: #FFFFFF;
+      --navy-3: #EFF2F7;
+      --navy-4: #E4E9F2;
+      --slate: #DDE3EE;
+      --slate-2: #CED5E5;
+      --border: rgba(0, 0, 0, 0.07);
+      --border-2: rgba(0, 0, 0, 0.13);
+      --amber: #D4880A;
+      --amber-dim: rgba(212, 136, 10, 0.10);
+      --amber-glow: rgba(212, 136, 10, 0.06);
+      --sky: #1A72CC;
+      --sky-dim: rgba(26, 114, 204, 0.10);
+      --green: #16A34A;
+      --green-dim: rgba(22, 163, 74, 0.10);
+      --red: #DC2626;
+      --red-dim: rgba(220, 38, 38, 0.10);
+      --text-1: #111827;
+      --text-2: #374151;
+      --text-3: #6B7280;
+      --font-ui: 'Sora', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+      --r-xl: 18px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
       --navy: #0B1628;
       --navy-2: #0F1E35;
       --navy-3: #162440;
@@ -31,14 +63,6 @@
       --text-1: #F0F4FF;
       --text-2: #94A3C4;
       --text-3: #5A6A8A;
-      --font-ui: 'Sora', sans-serif;
-      --font-serif: 'Instrument Serif', serif;
-      --r-sm: 6px;
-      --r-md: 10px;
-      --r-lg: 14px;
-      --r-xl: 18px;
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
     }
 
     *,
@@ -58,9 +82,10 @@
       flex-direction: column;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.3s, color 0.3s;
     }
 
-    /* ── TOPBAR ─────────────────────────────────────────────── */
+    /* ── TOPBAR ── */
     .topbar {
       height: 56px;
       background: var(--navy-2);
@@ -71,6 +96,7 @@
       gap: 0;
       flex-shrink: 0;
       z-index: 50;
+      transition: background 0.3s;
     }
 
     .logo {
@@ -90,10 +116,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .logo-icon svg {
-      display: block;
     }
 
     .logo-name {
@@ -130,6 +152,10 @@
 
     .t-nav:hover {
       color: var(--text-2);
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] .t-nav:hover {
       background: rgba(255, 255, 255, 0.05);
     }
 
@@ -142,7 +168,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 220px;
+      width: 280px;
       justify-content: flex-end;
     }
 
@@ -162,8 +188,12 @@
     }
 
     .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.05);
       border-color: var(--border-2);
+    }
+
+    [data-theme="dark"] .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .notif-badge {
@@ -181,7 +211,7 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--slate-2);
+      background: var(--amber-dim);
       border: 2px solid var(--amber);
       display: flex;
       align-items: center;
@@ -197,12 +227,16 @@
       align-items: center;
       gap: 5px;
       background: var(--green-dim);
-      border: 1px solid rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(22, 163, 74, 0.25);
       border-radius: 20px;
       padding: 4px 10px;
       font-size: 10.5px;
       font-weight: 600;
       color: var(--green);
+    }
+
+    [data-theme="dark"] .live-badge {
+      border-color: rgba(34, 197, 94, 0.2);
     }
 
     .live-dot {
@@ -227,14 +261,65 @@
       }
     }
 
-    /* ── LAYOUT ─────────────────────────────────────────────── */
+    /* Theme toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-2);
+      background: var(--slate);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .theme-toggle:hover {
+      background: var(--slate-2);
+      color: var(--text-1);
+    }
+
+    .toggle-track {
+      width: 28px;
+      height: 16px;
+      border-radius: 8px;
+      background: var(--slate-2);
+      border: 1px solid var(--border-2);
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    [data-theme="dark"] .toggle-track {
+      background: var(--amber);
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s;
+    }
+
+    [data-theme="dark"] .toggle-thumb {
+      transform: translateX(12px);
+    }
+
+    /* ── LAYOUT ── */
     .layout {
       display: flex;
       flex: 1;
       overflow: hidden;
     }
 
-    /* ── SIDEBAR ─────────────────────────────────────────────── */
+    /* ── SIDEBAR ── */
     .sidebar {
       width: 220px;
       flex-shrink: 0;
@@ -245,6 +330,7 @@
       overflow-y: auto;
       padding: 16px 10px;
       gap: 2px;
+      transition: background 0.3s;
     }
 
     .sidebar::-webkit-scrollbar {
@@ -286,6 +372,10 @@
 
     .s-item:hover {
       color: var(--text-1);
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] .s-item:hover {
       background: rgba(255, 255, 255, 0.04);
     }
 
@@ -339,6 +429,10 @@
     }
 
     .user-card:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] .user-card:hover {
       background: rgba(255, 255, 255, 0.04);
     }
 
@@ -346,7 +440,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--slate-2);
+      background: var(--amber-dim);
       border: 1.5px solid var(--amber);
       display: flex;
       align-items: center;
@@ -377,13 +471,14 @@
       margin-top: 1px;
     }
 
-    /* ── MAIN ─────────────────────────────────────────────── */
+    /* ── MAIN ── */
     .main {
       flex: 1;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       background: var(--navy-3);
+      transition: background 0.3s;
     }
 
     .page {
@@ -469,30 +564,28 @@
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.05);
       color: var(--text-1);
+    }
+
+    [data-theme="dark"] .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .btn-primary {
       background: var(--amber);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .btn-primary {
       color: var(--navy);
     }
 
     .btn-primary:hover {
-      background: #FFB61A;
+      filter: brightness(1.08);
     }
 
-    .btn-slate {
-      background: var(--slate);
-      border: 1px solid var(--border-2);
-      color: var(--text-1);
-    }
-
-    .btn-slate:hover {
-      background: var(--slate-2);
-    }
-
-    /* ── METRIC CARDS ─────────────────────────────────────────── */
+    /* ── METRIC CARDS ── */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -508,7 +601,7 @@
       padding: 18px 20px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.3s;
     }
 
     .metric:hover {
@@ -580,10 +673,14 @@
       position: absolute;
       top: 18px;
       right: 18px;
+      opacity: 0.07;
+    }
+
+    [data-theme="dark"] .metric-icon {
       opacity: 0.12;
     }
 
-    /* ── GRID ─────────────────────────────────────────────── */
+    /* ── GRID ── */
     .grid2 {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -605,14 +702,14 @@
       margin-bottom: 16px;
     }
 
-    /* ── PANEL ─────────────────────────────────────────────── */
+    /* ── PANEL ── */
     .panel {
       background: var(--navy-2);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       overflow: hidden;
       margin-bottom: 16px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.3s;
     }
 
     .panel:hover {
@@ -645,7 +742,7 @@
       opacity: 0.8;
     }
 
-    /* ── TABS ─────────────────────────────────────────────── */
+    /* ── TABS ── */
     .tabs {
       display: flex;
       padding: 0 18px;
@@ -673,7 +770,7 @@
       border-bottom-color: var(--amber);
     }
 
-    /* ── TABLE ─────────────────────────────────────────────── */
+    /* ── TABLE ── */
     .dtable {
       width: 100%;
       border-collapse: collapse;
@@ -704,8 +801,12 @@
     }
 
     .dtable tr:hover td {
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(0, 0, 0, 0.02);
       color: var(--text-1);
+    }
+
+    [data-theme="dark"] .dtable tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .dtable td.primary {
@@ -713,7 +814,7 @@
       font-weight: 500;
     }
 
-    /* ── BADGES ─────────────────────────────────────────────── */
+    /* ── BADGES ── */
     .badge {
       display: inline-flex;
       align-items: center;
@@ -728,34 +829,50 @@
     .badge.green {
       background: var(--green-dim);
       color: var(--green);
-      border: 1px solid rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(22, 163, 74, 0.2);
+    }
+
+    [data-theme="dark"] .badge.green {
+      border-color: rgba(34, 197, 94, 0.2);
     }
 
     .badge.amber {
       background: var(--amber-dim);
       color: var(--amber);
-      border: 1px solid rgba(240, 165, 0, 0.2);
+      border: 1px solid rgba(212, 136, 10, 0.2);
+    }
+
+    [data-theme="dark"] .badge.amber {
+      border-color: rgba(240, 165, 0, 0.2);
     }
 
     .badge.sky {
       background: var(--sky-dim);
       color: var(--sky);
-      border: 1px solid rgba(74, 158, 245, 0.2);
+      border: 1px solid rgba(26, 114, 204, 0.2);
+    }
+
+    [data-theme="dark"] .badge.sky {
+      border-color: rgba(74, 158, 245, 0.2);
     }
 
     .badge.red {
       background: var(--red-dim);
       color: var(--red);
-      border: 1px solid rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+    }
+
+    [data-theme="dark"] .badge.red {
+      border-color: rgba(239, 68, 68, 0.2);
     }
 
     .badge.slate {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--slate);
       color: var(--text-2);
       border: 1px solid var(--border);
     }
 
-    /* ── LISTING ROWS ─────────────────────────────────────────── */
+    /* ── LISTING ROWS ── */
     .listing-row {
       display: flex;
       align-items: center;
@@ -770,6 +887,10 @@
     }
 
     .listing-row:hover {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] .listing-row:hover {
       background: rgba(255, 255, 255, 0.02);
     }
 
@@ -821,7 +942,7 @@
       gap: 6px;
     }
 
-    /* ── PROGRESS ─────────────────────────────────────────── */
+    /* ── PROGRESS ── */
     .prog-wrap {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -833,6 +954,10 @@
     }
 
     .prog-wrap:hover {
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] .prog-wrap:hover {
       background: rgba(255, 255, 255, 0.02);
     }
 
@@ -868,7 +993,7 @@
 
     .prog-bar {
       height: 4px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--slate);
       border-radius: 3px;
       overflow: hidden;
       margin-bottom: 8px;
@@ -877,7 +1002,6 @@
     .prog-fill {
       height: 100%;
       border-radius: 3px;
-      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .prog-fill.amber {
@@ -899,7 +1023,7 @@
       justify-content: space-between;
     }
 
-    /* ── ACTIVITY ─────────────────────────────────────────── */
+    /* ── ACTIVITY ── */
     .act-row {
       display: flex;
       align-items: flex-start;
@@ -964,7 +1088,7 @@
       margin-top: 2px;
     }
 
-    /* ── KPI BIG ─────────────────────────────────────────── */
+    /* ── KPI BIG ── */
     .kpi-big {
       background: var(--slate);
       border: 1px solid var(--border-2);
@@ -987,6 +1111,10 @@
     }
 
     .kpi-big.amber-bg .kpi-lbl {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    [data-theme="dark"] .kpi-big.amber-bg .kpi-lbl {
       color: rgba(11, 22, 40, 0.6);
     }
 
@@ -998,6 +1126,10 @@
     }
 
     .kpi-big.amber-bg .kpi-val {
+      color: #fff;
+    }
+
+    [data-theme="dark"] .kpi-big.amber-bg .kpi-val {
       color: var(--navy);
     }
 
@@ -1008,10 +1140,14 @@
     }
 
     .kpi-big.amber-bg .kpi-sub {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    [data-theme="dark"] .kpi-big.amber-bg .kpi-sub {
       color: rgba(11, 22, 40, 0.55);
     }
 
-    /* ── BAR CHART ─────────────────────────────────────────── */
+    /* ── BAR CHART ── */
     .bar-chart {
       display: flex;
       align-items: flex-end;
@@ -1038,7 +1174,6 @@
       width: 100%;
       border-radius: 4px 4px 0 0;
       min-height: 4px;
-      transition: height 0.6s;
     }
 
     .bar-body.amber {
@@ -1048,7 +1183,6 @@
 
     .bar-body.amber.current {
       opacity: 1;
-      box-shadow: 0 0 12px rgba(240, 165, 0, 0.4);
     }
 
     .bar-body.slate {
@@ -1061,7 +1195,7 @@
       font-weight: 500;
     }
 
-    /* ── DONUT ─────────────────────────────────────────── */
+    /* ── DONUT ── */
     .donut-wrap {
       display: flex;
       align-items: center;
@@ -1102,11 +1236,7 @@
       color: var(--text-1);
     }
 
-    /* ── MILESTONE ─────────────────────────────────────────── */
-    .milestone-list {
-      padding: 8px 0;
-    }
-
+    /* ── MILESTONE ── */
     .m-row {
       display: flex;
       align-items: center;
@@ -1132,7 +1262,6 @@
 
     .m-dot.active {
       background: var(--amber);
-      box-shadow: 0 0 8px rgba(240, 165, 0, 0.5);
     }
 
     .m-dot.pending {
@@ -1155,7 +1284,7 @@
       color: var(--text-3);
     }
 
-    /* ── STAT CARD ─────────────────────────────────────────── */
+    /* ── STAT CARD ── */
     .stat-card {
       background: var(--navy-2);
       border: 1px solid var(--border);
@@ -1179,7 +1308,7 @@
       color: var(--text-3);
     }
 
-    /* ── WEBSITE PREVIEW ─────────────────────────────────────── */
+    /* ── BROWSER FRAME ── */
     .browser-frame {
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
@@ -1224,17 +1353,6 @@
       overflow: hidden;
     }
 
-    .browser-hero::before {
-      content: '';
-      position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 200px;
-      height: 200px;
-      background: rgba(240, 165, 0, 0.06);
-      border-radius: 50%;
-    }
-
     .browser-hero h2 {
       font-family: var(--font-serif);
       font-size: 26px;
@@ -1256,7 +1374,7 @@
 
     .hero-btn-p {
       background: var(--amber);
-      color: var(--navy);
+      color: #fff;
       border: none;
       padding: 9px 20px;
       border-radius: var(--r-sm);
@@ -1264,6 +1382,10 @@
       font-weight: 700;
       cursor: pointer;
       font-family: var(--font-ui);
+    }
+
+    [data-theme="dark"] .hero-btn-p {
+      color: var(--navy);
     }
 
     .hero-btn-o {
@@ -1305,11 +1427,11 @@
     }
 
     .prop-card-img.b {
-      background: rgba(74, 158, 245, 0.1);
+      background: var(--sky-dim);
     }
 
     .prop-card-img.c {
-      background: rgba(240, 165, 0, 0.1);
+      background: var(--amber-dim);
     }
 
     .prop-card-body {
@@ -1336,7 +1458,6 @@
       font-style: italic;
     }
 
-    /* ── SCROLLBAR ─────────────────────────────────────────── */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -1350,18 +1471,6 @@
       background: var(--slate);
       border-radius: 2px;
     }
-
-    /* ── DIVIDER ─────────────────────────────────────────── */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin: 4px 0;
-    }
-
-    /* ── COUNTER ANIM ─────────────────────────────────────────── */
-    .count-up {
-      transition: all 0.05s;
-    }
   </style>
 </head>
 
@@ -1372,12 +1481,11 @@
     <div class="logo">
       <div class="logo-icon">
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M2 14V7L8 2L14 7V14H10V10H6V14H2Z" fill="#0B1628" />
+          <path d="M2 14V7L8 2L14 7V14H10V10H6V14H2Z" fill="#fff" />
         </svg>
       </div>
       <div class="logo-name">Cribz <span>OS</span></div>
     </div>
-
     <div class="topbar-center">
       <button class="t-nav active" onclick="nav(this,'dashboard')">Dashboard</button>
       <button class="t-nav" onclick="nav(this,'listings')">Listings</button>
@@ -1387,10 +1495,15 @@
       <button class="t-nav" onclick="nav(this,'website')">Portal & Website</button>
       <button class="t-nav" onclick="nav(this,'reports')">Reports</button>
     </div>
-
     <div class="topbar-right">
       <div class="live-badge">
         <div class="live-dot"></div>Live
+      </div>
+      <div class="theme-toggle" onclick="toggleTheme()" id="themeBtn">
+        <div class="toggle-track">
+          <div class="toggle-thumb"></div>
+        </div>
+        <span id="themeLabel">Dark mode</span>
       </div>
       <div class="icon-btn">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
@@ -1427,7 +1540,6 @@
           Dashboard
         </div>
       </div>
-
       <div class="s-group">
         <div class="s-label">Portfolio</div>
         <div class="s-item" onclick="sidebar(this,'listings')">
@@ -1435,8 +1547,7 @@
             stroke-width="1.5">
             <path d="M2 14V7L8 2L14 7V14H10V10H6V14H2Z" />
           </svg>
-          Properties
-          <span class="s-count">47</span>
+          Properties <span class="s-count">47</span>
         </div>
         <div class="s-item" onclick="sidebar(this,'projects')">
           <svg class="s-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
@@ -1444,8 +1555,7 @@
             <rect x="1" y="3" width="14" height="10" rx="1.5" />
             <path d="M5 3V1M11 3V1M1 7H15" />
           </svg>
-          Projects
-          <span class="s-count">6</span>
+          Projects <span class="s-count">6</span>
         </div>
         <div class="s-item" onclick="sidebar(this,'construction')">
           <svg class="s-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
@@ -1455,7 +1565,6 @@
           Construction
         </div>
       </div>
-
       <div class="s-group">
         <div class="s-label">Relationships</div>
         <div class="s-item" onclick="sidebar(this,'clients')">
@@ -1464,8 +1573,7 @@
             <circle cx="8" cy="5" r="3" />
             <path d="M2 14C2 11 4.7 9 8 9C11.3 9 14 11 14 14" />
           </svg>
-          Clients
-          <span class="s-count">31</span>
+          Clients <span class="s-count">31</span>
         </div>
         <div class="s-item">
           <svg class="s-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
@@ -1473,11 +1581,9 @@
             <rect x="1" y="3" width="14" height="10" rx="1.5" />
             <path d="M1 7H15M5 10H11" />
           </svg>
-          Contracts
-          <span class="s-count">18</span>
+          Contracts <span class="s-count">18</span>
         </div>
       </div>
-
       <div class="s-group">
         <div class="s-label">Digital</div>
         <div class="s-item" onclick="sidebar(this,'website')">
@@ -1496,7 +1602,6 @@
           Analytics
         </div>
       </div>
-
       <div class="s-group">
         <div class="s-label">Admin</div>
         <div class="s-item">
@@ -1516,7 +1621,6 @@
           Invite Team
         </div>
       </div>
-
       <div class="sidebar-footer">
         <div class="user-card">
           <div class="user-avatar">CA</div>
@@ -1543,56 +1647,50 @@
             <div class="page-sub">Friday, 27 March 2026 · All systems operational</div>
           </div>
           <div class="btns">
-            <button class="btn btn-ghost">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <button class="btn btn-ghost"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="1.5">
                 <path d="M1 9L4 6L6 8L9 4L11 6" />
-              </svg>
-              Export
-            </button>
-            <button class="btn btn-primary">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2">
+              </svg>Export</button>
+            <button class="btn btn-primary"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"
+                stroke="currentColor" stroke-width="2">
                 <path d="M6 2V10M2 6H10" />
-              </svg>
-              Add Listing
-            </button>
+              </svg>Add Listing</button>
           </div>
         </div>
-
         <div class="metrics">
           <div class="metric amber">
             <div class="metric-label">Active Listings</div>
-            <div class="metric-val" id="m1">47</div>
+            <div class="metric-val">47</div>
             <div class="metric-delta up">↑ +3 this week</div>
             <div class="metric-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <path d="M5 35V18L20 5L35 18V35H26V25H14V35H5Z" fill="white" />
+                <path d="M5 35V18L20 5L35 18V35H26V25H14V35H5Z" fill="currentColor" />
               </svg></div>
           </div>
           <div class="metric sky">
             <div class="metric-label">Monthly Revenue</div>
-            <div class="metric-val" id="m2">₦18.4M</div>
+            <div class="metric-val">₦18.4M</div>
             <div class="metric-delta up">↑ +12% vs last month</div>
             <div class="metric-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <path d="M5 30L12 20L20 25L27 12L35 17" stroke="white" stroke-width="3" />
+                <path d="M5 30L12 20L20 25L27 12L35 17" stroke="currentColor" stroke-width="3" />
               </svg></div>
           </div>
           <div class="metric green">
             <div class="metric-label">Active Projects</div>
-            <div class="metric-val" id="m3">6</div>
+            <div class="metric-val">6</div>
             <div class="metric-delta neutral">2 nearing handover</div>
             <div class="metric-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <rect x="5" y="8" width="30" height="24" rx="3" fill="white" />
+                <rect x="5" y="8" width="30" height="24" rx="3" fill="currentColor" />
               </svg></div>
           </div>
           <div class="metric red">
             <div class="metric-label">Open Queries</div>
-            <div class="metric-val" id="m4">14</div>
+            <div class="metric-val">14</div>
             <div class="metric-delta down">↓ 4 awaiting response</div>
             <div class="metric-icon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                <circle cx="20" cy="20" r="14" fill="white" />
+                <circle cx="20" cy="20" r="14" fill="currentColor" />
               </svg></div>
           </div>
         </div>
-
         <div class="grid2">
           <div class="panel">
             <div class="panel-hd"><span class="panel-title">Recent Listings</span><span class="panel-action">View all
@@ -1673,7 +1771,6 @@
               </div>
             </div>
           </div>
-
           <div>
             <div class="panel" style="margin-bottom:14px">
               <div class="panel-hd"><span class="panel-title">Project Progress</span><span class="panel-action">Full
@@ -1746,7 +1843,6 @@
             </div>
           </div>
         </div>
-
         <div class="panel">
           <div class="panel-hd"><span class="panel-title">Activity Feed</span><span class="panel-action">View all
               →</span></div>
@@ -1970,32 +2066,30 @@
               <div class="prog-fill amber" style="width:72%"></div>
             </div>
           </div>
-          <div class="milestone-list">
-            <div class="m-row">
-              <div class="m-dot done"></div>
-              <div class="m-label"><strong>Foundation & Structure</strong> — Completed on schedule</div>
-              <div class="m-date">Aug 2025</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot done"></div>
-              <div class="m-label"><strong>Roofing & External Windows</strong> — Completed</div>
-              <div class="m-date">Oct 2025</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot active"></div>
-              <div class="m-label"><strong>Interior Finishing & Plumbing</strong> — In progress (72%)</div>
-              <div class="m-date">Current</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot pending"></div>
-              <div class="m-label"><strong>Electrical, Tiling & Landscaping</strong> — Pending</div>
-              <div class="m-date">Nov 2025</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot pending"></div>
-              <div class="m-label"><strong>Final Inspection & Client Handover</strong> — Pending</div>
-              <div class="m-date">Dec 2025</div>
-            </div>
+          <div class="m-row">
+            <div class="m-dot done"></div>
+            <div class="m-label"><strong>Foundation & Structure</strong> — Completed on schedule</div>
+            <div class="m-date">Aug 2025</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot done"></div>
+            <div class="m-label"><strong>Roofing & External Windows</strong> — Completed</div>
+            <div class="m-date">Oct 2025</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot active"></div>
+            <div class="m-label"><strong>Interior Finishing & Plumbing</strong> — In progress (72%)</div>
+            <div class="m-date">Current</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot pending"></div>
+            <div class="m-label"><strong>Electrical, Tiling & Landscaping</strong> — Pending</div>
+            <div class="m-date">Nov 2025</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot pending"></div>
+            <div class="m-label"><strong>Final Inspection & Client Handover</strong> — Pending</div>
+            <div class="m-date">Dec 2025</div>
           </div>
         </div>
         <div class="grid2">
@@ -2010,27 +2104,25 @@
               </div>
               <div style="font-size:11px;color:var(--text-3);margin-top:6px">45% · Due June 2026</div>
             </div>
-            <div class="milestone-list">
-              <div class="m-row">
-                <div class="m-dot done"></div>
-                <div class="m-label"><strong>Site Clearance & Survey</strong></div>
-                <div class="m-date">Jan 2026</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot active"></div>
-                <div class="m-label"><strong>Sub-base & Foundation Layers</strong> — Active</div>
-                <div class="m-date">Now</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot pending"></div>
-                <div class="m-label"><strong>Asphalt Surfacing</strong></div>
-                <div class="m-date">Apr 2026</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot pending"></div>
-                <div class="m-label"><strong>Drainage & Line Marking</strong></div>
-                <div class="m-date">Jun 2026</div>
-              </div>
+            <div class="m-row">
+              <div class="m-dot done"></div>
+              <div class="m-label"><strong>Site Clearance & Survey</strong></div>
+              <div class="m-date">Jan 2026</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot active"></div>
+              <div class="m-label"><strong>Sub-base & Foundation Layers</strong> — Active</div>
+              <div class="m-date">Now</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot pending"></div>
+              <div class="m-label"><strong>Asphalt Surfacing</strong></div>
+              <div class="m-date">Apr 2026</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot pending"></div>
+              <div class="m-label"><strong>Drainage & Line Marking</strong></div>
+              <div class="m-date">Jun 2026</div>
             </div>
           </div>
           <div class="panel">
@@ -2043,27 +2135,25 @@
               </div>
               <div style="font-size:11px;color:var(--text-3);margin-top:6px">90% · Due April 2026</div>
             </div>
-            <div class="milestone-list">
-              <div class="m-row">
-                <div class="m-dot done"></div>
-                <div class="m-label"><strong>Structure & Roofing</strong></div>
-                <div class="m-date">Nov 2025</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot done"></div>
-                <div class="m-label"><strong>MEP & Interior Works</strong></div>
-                <div class="m-date">Jan 2026</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot active"></div>
-                <div class="m-label"><strong>Final Finishes & Snagging</strong> — Active</div>
-                <div class="m-date">Now</div>
-              </div>
-              <div class="m-row">
-                <div class="m-dot pending"></div>
-                <div class="m-label"><strong>Client Handover</strong></div>
-                <div class="m-date">Apr 2026</div>
-              </div>
+            <div class="m-row">
+              <div class="m-dot done"></div>
+              <div class="m-label"><strong>Structure & Roofing</strong></div>
+              <div class="m-date">Nov 2025</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot done"></div>
+              <div class="m-label"><strong>MEP & Interior Works</strong></div>
+              <div class="m-date">Jan 2026</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot active"></div>
+              <div class="m-label"><strong>Final Finishes & Snagging</strong> — Active</div>
+              <div class="m-date">Now</div>
+            </div>
+            <div class="m-row">
+              <div class="m-dot pending"></div>
+              <div class="m-label"><strong>Client Handover</strong></div>
+              <div class="m-date">Apr 2026</div>
             </div>
           </div>
         </div>
@@ -2299,37 +2389,35 @@
               </div>
             </div>
           </div>
-          <div class="milestone-list">
-            <div class="m-row">
-              <div class="m-dot done"></div>
-              <div class="m-label"><strong>Site Clearance & Topographic Survey</strong> — Completed</div>
-              <div class="m-date">Jan 2026</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot done"></div>
-              <div class="m-label"><strong>Subgrade Preparation & Compaction</strong> — Completed</div>
-              <div class="m-date">Feb 2026</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot active"></div>
-              <div class="m-label"><strong>Sub-base & Base Course Layers</strong> — In progress (60%)</div>
-              <div class="m-date">Current</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot pending"></div>
-              <div class="m-label"><strong>Asphalt Wearing Course</strong> — Pending</div>
-              <div class="m-date">Apr 2026</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot pending"></div>
-              <div class="m-label"><strong>Side Drainage, Kerbing & Road Markings</strong> — Pending</div>
-              <div class="m-date">May 2026</div>
-            </div>
-            <div class="m-row">
-              <div class="m-dot pending"></div>
-              <div class="m-label"><strong>Final Inspection & Government Sign-off</strong> — Pending</div>
-              <div class="m-date">Jun 2026</div>
-            </div>
+          <div class="m-row">
+            <div class="m-dot done"></div>
+            <div class="m-label"><strong>Site Clearance & Topographic Survey</strong> — Completed</div>
+            <div class="m-date">Jan 2026</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot done"></div>
+            <div class="m-label"><strong>Subgrade Preparation & Compaction</strong> — Completed</div>
+            <div class="m-date">Feb 2026</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot active"></div>
+            <div class="m-label"><strong>Sub-base & Base Course Layers</strong> — In progress (60%)</div>
+            <div class="m-date">Current</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot pending"></div>
+            <div class="m-label"><strong>Asphalt Wearing Course</strong> — Pending</div>
+            <div class="m-date">Apr 2026</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot pending"></div>
+            <div class="m-label"><strong>Side Drainage, Kerbing & Road Markings</strong> — Pending</div>
+            <div class="m-date">May 2026</div>
+          </div>
+          <div class="m-row">
+            <div class="m-dot pending"></div>
+            <div class="m-label"><strong>Final Inspection & Government Sign-off</strong> — Pending</div>
+            <div class="m-date">Jun 2026</div>
           </div>
         </div>
       </div>
@@ -2371,12 +2459,6 @@
             <div class="browser-dots"><span style="background:#FF5F56"></span><span
                 style="background:#FFBD2E"></span><span style="background:#27C93F"></span></div>
             <div class="browser-url">🔒 cribzapartment.com</div>
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="var(--text-3)" stroke-width="1.5"
-              style="flex-shrink:0">
-              <path d="M1 6C1 3.2 3.2 1 6 1C8.8 1 11 3.2 11 6" />
-              <path d="M11 6C11 8.8 8.8 11 6 11" />
-              <path d="M9 4L11 6L9 8" />
-            </svg>
           </div>
           <div class="browser-hero">
             <h2>Premium Real Estate & Construction<br>Services Across Nigeria</h2>
@@ -2534,8 +2616,6 @@
                     stroke-dasharray="72 167" stroke-dashoffset="-108" transform="rotate(-90 50 50)" />
                   <circle cx="50" cy="50" r="38" fill="none" stroke="var(--green)" stroke-width="14"
                     stroke-dasharray="54 185" stroke-dashoffset="-180" transform="rotate(-90 50 50)" />
-                  <circle cx="50" cy="50" r="38" fill="none" stroke="var(--slate-2)" stroke-width="14"
-                    stroke-dasharray="5 234" stroke-dashoffset="-234" transform="rotate(-90 50 50)" />
                   <text x="50" y="54" text-anchor="middle" fill="var(--text-1)" font-size="10" font-family="Sora"
                     font-weight="600">Q1 2026</text>
                 </svg>
@@ -2581,28 +2661,10 @@
   </div><!-- /layout -->
 
   <script>
-    function nav(btn, pageId) {
-      document.querySelectorAll('.t-nav').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      showPage(pageId);
-    }
-
-    function sidebar(item, pageId) {
-      document.querySelectorAll('.s-item').forEach(s => s.classList.remove('active'));
-      item.classList.add('active');
-      // sync top nav
-      const map = { dashboard: 0, listings: 1, projects: 2, clients: 3, construction: 4, website: 5, reports: 6 };
-      const navBtns = document.querySelectorAll('.t-nav');
-      navBtns.forEach(b => b.classList.remove('active'));
-      if (map[pageId] !== undefined) navBtns[map[pageId]].classList.add('active');
-      showPage(pageId);
-    }
-
-    function showPage(pageId) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      const pg = document.getElementById('pg-' + pageId);
-      if (pg) pg.classList.add('active');
-    }
+    function nav(btn, pageId) { document.querySelectorAll('.t-nav').forEach(b => b.classList.remove('active')); btn.classList.add('active'); showPage(pageId); }
+    function sidebar(item, pageId) { document.querySelectorAll('.s-item').forEach(s => s.classList.remove('active')); item.classList.add('active'); const map = { dashboard: 0, listings: 1, projects: 2, clients: 3, construction: 4, website: 5, reports: 6 }; const navBtns = document.querySelectorAll('.t-nav'); navBtns.forEach(b => b.classList.remove('active')); if (map[pageId] !== undefined) navBtns[map[pageId]].classList.add('active'); showPage(pageId); }
+    function showPage(pageId) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); const pg = document.getElementById('pg-' + pageId); if (pg) pg.classList.add('active'); }
+    function toggleTheme() { const html = document.documentElement; const isDark = html.getAttribute('data-theme') === 'dark'; html.setAttribute('data-theme', isDark ? 'light' : 'dark'); document.getElementById('themeLabel').textContent = isDark ? 'Dark mode' : 'Light mode'; }
   </script>
 </body>
 
